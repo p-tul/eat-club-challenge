@@ -20,7 +20,6 @@ export function RestaurantCard({ restaurant }: RestaurantCardProps) {
 					src={imageSrc}
 					alt={restaurant.name}
 					fill
-					unoptimized
 					className='object-cover'
 					style={{ viewTransitionName: `restaurant-image-${restaurant.slug}` }}
 					sizes='(max-width: 640px) 100vw, 480px'

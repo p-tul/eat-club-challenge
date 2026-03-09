@@ -15,18 +15,17 @@ function RestaurantHeroImage({ src, alt }: { src: string; alt: string }) {
 	const [imageSrc, setImageSrc] = useState(src)
 
 	return (
-		<div className='relative aspect-video'>
+		<div className='mx-auto w-full max-w-6xl relative aspect-video md:mt-8'>
 			<Image
 				src={imageSrc}
 				alt={alt}
 				fill
-				unoptimized
 				loading='eager'
 				className='object-cover'
 				sizes='(max-width: 640px) 100vw, 768px'
 				onError={() => setImageSrc(FALLBACK_IMAGE)}
 			/>
-			<Badge variant='secondary' className='absolute right-4 top-1'>
+			<Badge variant='secondary' className='absolute right-4 top-1 md:top-4'>
 				🌟 New
 			</Badge>
 		</div>
@@ -43,7 +42,7 @@ function ActionItems() {
 	]
 
 	return (
-		<div className='grid grid-cols-4 border-b py-3'>
+		<div className='mx-auto w-full max-w-6xl grid grid-cols-4 border-b py-3'>
 			{ACTION_ITEMS.map(({ Icon, label }) => (
 				<div key={label} className='flex flex-col items-center gap-1'>
 					<Icon />
@@ -57,7 +56,7 @@ function ActionItems() {
 function RestaurantInfo({ restaurant }: { restaurant: Restaurant }) {
 	return (
 		<>
-			<div className='mx-auto w-full max-w-xl px-4'>
+			<div className='mx-auto w-full max-w-4xl px-4'>
 				<div className='mx-4 border-b py-4'>
 					<h1 className='mb-1 text-center text-2xl font-black'>{restaurant.name}</h1>
 
@@ -88,7 +87,7 @@ function RestaurantDeals({ restaurant }: { restaurant: Restaurant }) {
 	const deals = useMemo(() => sortDealsByHighestDiscount(restaurant.deals ?? []), [restaurant.deals])
 
 	return (
-		<section id='section-restaurant-deals' className='mx-auto w-full max-w-xl px-4'>
+		<section id='section-restaurant-deals' className='mx-auto w-full max-w-4xl px-4'>
 			{deals.length ? (
 				<div>
 					{deals.map((deal) => (
@@ -133,7 +132,7 @@ export default function RestaurantPage() {
 	}
 
 	return (
-		<>
+		<div className='mb-8'>
 			<RestaurantHeroImage key={restaurant.slug} src={restaurant.imageUrl} alt={restaurant.name} />
 
 			<ActionItems />
@@ -141,6 +140,6 @@ export default function RestaurantPage() {
 			<RestaurantInfo restaurant={restaurant} />
 
 			<RestaurantDeals restaurant={restaurant} />
-		</>
+		</div>
 	)
 }

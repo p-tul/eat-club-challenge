@@ -4,7 +4,7 @@ import Link from 'next/link'
 
 export function Header() {
 	return (
-		<header className='border-b mx-auto w-full max-w-xl px-5 flex pt-8 pb-3 items-end fixed top-0 z-10 bg-white'>
+		<header className='border-b mx-auto w-full px-5 flex pt-8 pb-3 items-end fixed top-0 z-10 bg-white'>
 			<div className='w-12 text-zinc-600'>
 				<UserIcon size={28} />
 			</div>

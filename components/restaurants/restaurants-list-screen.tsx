@@ -43,13 +43,13 @@ export function RestaurantsListScreen() {
 			{/* TODO: Extract into high-level component so that it shows during loading state */}
 			<SearchBar value={query} onChange={onSearchChange} clear={clearSearch} />
 
-			<div className='mx-auto min-h-screen w-full max-w-xl px-4 py-4 mb-10 md:max-w-3xl md:px-6 md:py-8'>
+			<div className='mx-auto _min-h-screen w-full max-w-xl px-4 py-4 mb-10 md:max-w-6xl md:px-6 md:py-8'>
 				<div className='space-y-4'>
 					<h1 className='sr-only'>Restaurants</h1>
 
 					{isPending ? (
-						<div className='space-y-3'>
-							{Array.from({ length: 3 }).map((_, index) => (
+						<div className='grid gap-4 md:grid-cols-2 lg:grid-cols-3'>
+							{Array.from({ length: 6 }).map((_, index) => (
 								<div key={index} className='h-64 animate-pulse rounded-2xl bg-zinc-200' />
 							))}
 						</div>
@@ -69,7 +69,7 @@ export function RestaurantsListScreen() {
 						<>
 							{isRefetching ? <p className='text-xs text-zinc-500'>Refreshing...</p> : null}
 
-							<section className='grid gap-4 md:grid-cols-2'>
+							<section className='grid gap-4 md:grid-cols-2 lg:grid-cols-3'>
 								{filteredRestaurants.map((restaurant) => (
 									<RestaurantCard key={restaurant.id} restaurant={restaurant} />
 								))}
