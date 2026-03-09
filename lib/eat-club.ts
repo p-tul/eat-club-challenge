@@ -37,6 +37,7 @@ function normalizeRestaurant(restaurant: RawRestaurant, index: number): Restaura
 }
 
 export async function fetchRestaurantsFromSource(signal?: AbortSignal): Promise<Restaurant[]> {
+	// TODO: Add runtime schema validation (e.g. Zod) before normalization
 	const response = await fetch(EAT_CLUB_ENDPOINT, {
 		method: 'GET',
 		signal,
