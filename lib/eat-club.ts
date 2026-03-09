@@ -17,14 +17,9 @@ function normalizeDeal(deal: RawDeal, fallbackId: string): Deal {
 function normalizeRestaurant(restaurant: RawRestaurant, index: number): Restaurant {
 	const id = restaurant.objectId ?? `restaurant-${index}`
 	const name = (restaurant.name ?? 'Unknown Restaurant').trim()
-	const deals = (restaurant.deals ?? []).map((deal, dealIndex) =>
-		normalizeDeal(deal, `${id}-deal-${dealIndex}`),
-	)
+	const deals = (restaurant.deals ?? []).map((deal, dealIndex) => normalizeDeal(deal, `${id}-deal-${dealIndex}`))
 
-	const bestDiscount = deals.reduce(
-		(maxDiscount, deal) => Math.max(maxDiscount, deal.discount),
-		0,
-	)
+	const bestDiscount = deals.reduce((maxDiscount, deal) => Math.max(maxDiscount, deal.discount), 0)
 
 	return {
 		id,
@@ -83,9 +78,7 @@ export function filterRestaurants(restaurants: Restaurant[], query: string): Res
 
 	return restaurants.filter((restaurant) => {
 		const nameMatches = restaurant.name.toLowerCase().includes(normalizedQuery)
-		const cuisinesMatch = restaurant.cuisines.some((cuisine) =>
-			cuisine.toLowerCase().includes(normalizedQuery),
-		)
+		const cuisinesMatch = restaurant.cuisines.some((cuisine) => cuisine.toLowerCase().includes(normalizedQuery))
 
 		return nameMatches || cuisinesMatch
 	})

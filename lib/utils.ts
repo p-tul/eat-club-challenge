@@ -41,4 +41,4 @@ function sanitizeImageUrl(imageUrl?: string): string {
 	}
 }
 
-export {cn, toBool, toNumber, slugify, sanitizeImageUrl}
+export { cn, toBool, toNumber, slugify, sanitizeImageUrl }
